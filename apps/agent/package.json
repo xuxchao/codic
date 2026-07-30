@@ -1,0 +1,13 @@
+{
+  "name": "@codic/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@codic/protocol": "workspace:*"
+  }
+}

@@ -1,0 +1,287 @@
+:root {
+  color: #17201c;
+  background: #f4f6f4;
+  font-family: "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #f4f6f4;
+}
+
+button,
+input,
+body {
+  letter-spacing: 0;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: 56px 1fr 36px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid #cbd2ce;
+  background: #ffffff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.brand-mark {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid #17201c;
+  color: #ffffff;
+  background: #17201c;
+  font-size: 13px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #66716b;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8e9993;
+}
+
+.status.connected {
+  color: #197451;
+}
+
+.status.connected .status-dot {
+  background: #197451;
+  box-shadow: 0 0 0 3px #dbece5;
+}
+
+.status.failed,
+.error-message {
+  color: #a23b32;
+}
+
+main {
+  width: min(920px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 72px 0 48px;
+}
+
+.connection-heading {
+  padding-bottom: 34px;
+  border-bottom: 1px solid #cbd2ce;
+}
+
+.section-label {
+  margin: 0 0 12px;
+  color: #246b9e;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h1 {
+  max-width: 720px;
+  margin: 0;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-size: 42px;
+  font-weight: 520;
+  line-height: 1.08;
+}
+
+.error-message {
+  max-width: 680px;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.protocol-track {
+  display: grid;
+  grid-template-columns: 180px minmax(120px, 1fr) 180px;
+  align-items: center;
+  min-height: 210px;
+  border-bottom: 1px solid #cbd2ce;
+}
+
+.endpoint {
+  display: grid;
+  gap: 4px;
+}
+
+.endpoint-right {
+  text-align: right;
+}
+
+.endpoint-index {
+  margin-bottom: 8px;
+  color: #246b9e;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.endpoint strong {
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.endpoint small {
+  color: #66716b;
+  font-size: 12px;
+}
+
+.track {
+  position: relative;
+  height: 20px;
+  margin: 0 24px;
+}
+
+.track-line {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: #cbd2ce;
+}
+
+.signal {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f4f6f4;
+  border-radius: 50%;
+  background: #246b9e;
+  animation: transmit 1.4s ease-in-out infinite alternate;
+}
+
+.is-connected .track-line {
+  background: #8ebca8;
+}
+
+.is-connected .signal {
+  background: #197451;
+}
+
+.connection-details {
+  padding-top: 28px;
+}
+
+.connection-details dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+
+.connection-details dl div {
+  padding: 0 20px;
+  border-left: 1px solid #cbd2ce;
+}
+
+.connection-details dl div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.connection-details dt {
+  margin-bottom: 8px;
+  color: #66716b;
+  font-size: 11px;
+}
+
+.connection-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-top: 1px solid #cbd2ce;
+  color: #66716b;
+  background: #e8ece9;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+@keyframes transmit {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100cqw - 10px)); }
+}
+
+.track {
+  container-type: inline-size;
+}
+
+@media (max-width: 720px) {
+  main {
+    width: min(100% - 32px, 920px);
+    padding-top: 44px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .protocol-track {
+    grid-template-columns: 110px minmax(70px, 1fr) 110px;
+  }
+
+  .track {
+    margin: 0 12px;
+  }
+
+  .connection-details dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .connection-details dl div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal {
+    animation: none;
+  }
+}
