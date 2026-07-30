@@ -75,7 +75,7 @@ const forge = spawn(
   [pnpmEntry, "--filter", "@codic/desktop", "start"],
   {
     cwd: repositoryRoot,
-    env: { ...process.env, FORCE_COLOR: "0" },
+    env: { ...process.env, CI: "1", FORCE_COLOR: "0" },
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
   },
@@ -84,7 +84,7 @@ const forge = spawn(
 let output = "";
 
 function stopProcessTree() {
-  if (!forge.pid) {
+  if (forge.exitCode !== null || !forge.pid) {
     return;
   }
   if (process.platform === "win32") {
