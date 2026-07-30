@@ -10,3 +10,4 @@ runPnpm([
   "test",
   "test/renderer-bridge.test.ts",
 ]);
+runPnpm(["run", "test:forge-start"]);
