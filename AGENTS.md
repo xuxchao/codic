@@ -1,13 +1,13 @@
-## Agent skills
+## Agent 技能
 
-### Issue tracker
+### Issue 跟踪器
 
-Issues and PRDs are tracked in GitHub Issues for `xuxchao/codic`. See `docs/agents/issue-tracker.md`.
+Issue 和 PRD 通过 `xuxchao/codic` 的 GitHub Issues 跟踪。参见 `docs/agents/issue-tracker.md`。
 
-### Triage labels
+### 分诊标签
 
-Use the canonical five-state triage vocabulary. See `docs/agents/triage-labels.md`.
+使用规范的五状态分诊词汇。参见 `docs/agents/triage-labels.md`。
 
-### Domain docs
+### 领域文档
 
-This repository uses the single-context domain documentation layout. See `docs/agents/domain.md`.
+本仓库采用单上下文领域文档布局。参见 `docs/agents/domain.md`。
